@@ -51,14 +51,14 @@ jobs:
           ffmpeg -hide_banner -loglevel error -y -i black-hole-nbody-leo/video/leo-physical.avi -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -movflags +faststart black-hole-nbody-leo/video/black-hole-physical-leo-80s.mp4
           ffprobe -v error -show_entries stream=width,height,nb_frames:format=duration,size -of default=noprint_wrappers=1 black-hole-nbody-leo/video/black-hole-physical-leo-80s.mp4
       - name: Upload MP4
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: black-hole-physical-leo-mp4
           path: black-hole-nbody-leo/video/black-hole-physical-leo-80s.mp4
           retention-days: 30
           if-no-files-found: error
       - name: Upload screenshot frames
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: black-hole-physical-leo-screenshots
           path: black-hole-nbody-leo/screenshots/*.png
